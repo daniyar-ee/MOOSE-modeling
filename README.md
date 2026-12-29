@@ -1,5 +1,9 @@
 # MOOSE simulations and numerical verification
 
+**[Model guide for reviewers · M3 through M5b](LF-01/#model-guide)**
+
+**LF-01** is the load-following test. **M3**, **M4** and **M5** group model variants by the question being tested. For example, M4d Full and M5a use the same heat capacities but different graphite–heat pipe conductances. **M5b is planned.** You can check any published comparison directly.
+
 ## Start here
 
 Clone once, then run any row below from the repository root in Bash.

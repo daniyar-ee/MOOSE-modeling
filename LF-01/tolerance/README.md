@@ -1,5 +1,7 @@
 # LF-01 · Power recovery and the tolerance band
 
+**M4c**, **M4d Full** and **M4d Active** differ only in the assumed heat-pipe capacity. Full counts the entire 4 m pipe. Active counts the 1.6 m active section. [Model guide and parameter table](../#model-guide)
+
 **Each heat-pipe capacity case achieved the shortest settling time over part of the tolerance range.** The same three simulated power histories give three different winners when the tolerance half-width changes by just 3 kW.
 
 | Half-width around 30 MWth | M4c (s) | M4d Full (s) | M4d Active (s) |

@@ -6,6 +6,52 @@ How much does the choice of feedback temperature change the recovery of thermal 
 
 **Related study** · [How the tolerance band changes the settling-time ranking](tolerance/). This separate M4c/M4d comparison varies heat-pipe capacity while keeping the feedback law fixed.
 
+[Jump to the three published MOOSE inputs](#choose-a-run) · [Check the M5a histories](M5a/#reproduce-the-comparison)
+
+## Model guide
+
+**LF-01** identifies the load-following scenario. Prescribed heat removal falls from 30 to 24 MW and returns to 30 MW. Each **M** label identifies a model used to study that same transient. The number groups related experiments, the lowercase letter identifies a variant, and the final word distinguishes alternatives. These are project labels. You can run each available case independently.
+
+| Family | Question |
+|---|---|
+| **M3** | Which temperature drives reactivity feedback? |
+| **M4** | How do feedback coefficients and heat storage affect recovery? |
+| **M5** | How does the conductance between components affect their temperatures and power recovery? |
+
+### What changed in each case?
+
+Read each row against its baseline. M4d Full and M4d Active are parallel alternatives based on M4c. M5a follows the Full branch.
+
+| Case | Baseline | Change under study | Where to check |
+|---|---|---|---|
+| **M3 Mean** | Three thermal nodes | Feedback uses the mean temperature change of fuel, graphite and heat pipes. | [MOOSE input](M3_extended/M3_mean.i) |
+| **M3 Fuel** | M3 Mean | Only the fuel temperature change drives feedback. | [MOOSE input](M3_extended/M3_fuel.i) |
+| **M4a** | M3 Fuel | Fuel and graphite contribute −6.8 and +0.4 pcm/K, respectively. | [MOOSE input](M4/M4a_feedback.i) |
+| **M4b** | M4a | Fuel heat capacity falls from 10 to 4.45 MJ/K using a provisional 9 mm compact radius. | Intermediate case documented here. No standalone run package. |
+| **M4c** | M4b | Graphite heat capacity changes from 10 to 9.600977 MJ/K using the monolith volume. | [Tolerance study](tolerance/) |
+| **M4d Full** | M4c | The heat-pipe capacity estimate includes the full 4 m length. | [Tolerance study](tolerance/) and [M5a baseline](M5a/) |
+| **M4d Active** | M4c | The estimate includes only the 1.6 m active section. | [Tolerance study](tolerance/) |
+| **M5a** | M4d Full | A helium-gap estimate from [Case D](../case-d/) represents the graphite–heat pipe link. | [Histories and verification](M5a/) |
+| **M5b** | M5a (proposed) | Investigate fuel–graphite conductance, including uncertainty in the compact clearance. | **Planned.** No published results or input file yet. |
+
+### Parameter table
+
+Heat capacity measures energy stored per kelvin (MJ/K). Conductance measures heat flow per kelvin of temperature difference (MW/K). The three nodes represent fuel, the graphite monolith and the heat pipes (HP). All cases from M4a through M5a use the M4a feedback coefficients.
+
+| Case | Fuel capacity | Graphite capacity | HP capacity | Fuel–graphite conductance | Graphite–HP conductance |
+|---|---:|---:|---:|---:|---:|
+| M3 Mean / Fuel | 10 | 10 | 10 | 1 | 0.5 |
+| M4a | 10 | 10 | 10 | 1 | 0.5 |
+| M4b | 4.45 | 10 | 10 | 1 | 0.5 |
+| M4c | 4.45 | 9.600977 | 10 | 1 | 0.5 |
+| M4d Full | 4.45 | 9.600977 | 1.335124 | 1 | 0.5 |
+| M4d Active | 4.45 | 9.600977 | 0.534049 | 1 | 0.5 |
+| M5a | 4.45 | 9.600977 | 1.335124 | 1 | 0.11938 |
+
+**Reading the results.** Compare M4c with the two M4d cases to isolate heat-pipe capacity. Compare M4d Full with M5a to isolate conductance. These parameter choices support sensitivity studies. The gap estimate covers one part of the thermal path, and the model tracks thermal generation under prescribed heat removal. Electrical output is outside this study.
+
+**Case D and M4d are separate studies.** The capital D labels the local 3D mortar calculation. The lowercase d identifies the heat-pipe capacity variants of M4. The separate [1D conduction example](../heat-transfer-01/) is a standalone verification exercise.
+
 ## Choose a run
 
 **Start with [verify.py](verify.py)**. Run `python3 verify.py` from `LF-01/` with Python 3.9+ alone. Expect `PASS: 15 reference metrics across three cases`.

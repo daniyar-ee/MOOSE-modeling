@@ -1,5 +1,7 @@
 # Case D · Heat transfer across a helium gap in 3D
 
+**Case D** is a local 3D interface study. **M4d** belongs to a separate system model and varies heat-pipe capacity. [M5a](../LF-01/M5a/) uses a gap estimate from Case D. [See the model guide](../LF-01/#model-guide).
+
 **How much do the facing surfaces separate as the graphite heats up?** In the first second of this MOOSE transient, the estimated clearance grew from 200 to **200.529 µm**. The graphite surface was **10.344 K** warmer than the facing steel surface.
 
 ## Check the numbers

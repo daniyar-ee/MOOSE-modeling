@@ -1,5 +1,7 @@
 # LF-01 · M3 feedback cases
 
+**M3** compares temperature feedback in a three-node model. Mean uses the average temperature change of fuel, graphite and heat pipes. Fuel uses only the fuel temperature change. Both inputs extend the final hold to 3,600 s. [Full model guide](../#model-guide)
+
 Run each command from `LF-01/M3_extended/` using a MOOSE executable with scalar ODE support. Each run can overwrite its local CSV.
 
 ## [M3 Mean](M3_mean.i)

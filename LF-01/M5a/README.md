@@ -1,5 +1,7 @@
 # LF-01 · Similar thermal power, different heat-pipe temperatures
 
+**M5a** takes **M4d Full** as its baseline and changes only the graphite–heat pipe conductance. Full counts the entire 4 m pipe length in the heat-capacity estimate. [Model guide and parameter table](../#model-guide)
+
 Over the full hour, the largest simultaneous power difference was **250.6 kW at 700.7 s**, or **0.835%** of nominal thermal power. Yet the peak heat-pipe temperature rise increased from **19.60 to 57.68 K**. Comparing only the two peak power values gives a smaller difference of 33.4 kW with peaks at 886.5 and 897.7 s, respectively.
 
 ![Thermal power, component temperature changes, stored energy and feedback reactivity for M4d Full and M5a](LF01_M5a.webp)

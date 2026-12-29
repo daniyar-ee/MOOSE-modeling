@@ -1,5 +1,7 @@
 # LF-01 · M4a feedback
 
+**M4** is the family of feedback and heat-capacity studies. This folder contains **M4a**, which changes the feedback coefficients while retaining the M3 heat capacities. [See how M4b, M4c and M4d build on it](../#model-guide).
+
 Run each command from `LF-01/M4/` using a MOOSE executable with scalar ODE support. Each run can overwrite its local CSV.
 
 ## [M4a](M4a_feedback.i)
