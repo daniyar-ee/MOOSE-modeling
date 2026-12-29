@@ -2,14 +2,9 @@
 
 **How much do the facing surfaces separate as the graphite heats up?** In the first second of this MOOSE transient, the estimated clearance grew from 200 to **200.529 µm**. The graphite surface was **10.344 K** warmer than the facing steel surface.
 
-| Interface mesh | Temperature at 0.3 s |
-|---|---|
-| ![Close-up of the steel wall and graphite mesh](figures/interface.webp) | ![Axial temperature view from 600 to 604.5 K](figures/temperature.webp) |
-| Gray steel faces red graphite across the narrow gap. Colors identify regions. | The outer graphite reaches 604.5 K while the inner steel wall stays at 600 K. Colors indicate temperature. |
-
 ## Check the numbers
 
-From the repository root, run the following with Python 3.9+ and the standard library.
+**Run [check.py](check.py)** with Python 3.9+ and the standard library. If you are already in `case-d/`, use `python3 check.py`. From the repository root, use the command below.
 
 ```bash
 python3 case-d/check.py
@@ -18,6 +13,11 @@ python3 case-d/check.py
 The script reads [six surface samples](surfaces.csv) and [three energy samples](energy.csv) transcribed from the run summaries. It recomputes the temperature drops, clearance changes and relative differences from rounded values. The expected last line is `PASS: three balance samples and the 1 s interface summary`.
 
 **Reproducibility scope.** This check covers the published arithmetic. The full thermomechanical input, raw Exodus fields and restart files are absent, so the check cannot repeat the finite-element solve or field integration. The [mesh input](case_C_3d_mesh.i) was transcribed from the original terminal listing and has not been rerun here. Case D reuses the Case C mesh.
+
+| Interface mesh | Temperature at 0.3 s |
+|---|---|
+| ![Close-up of the steel wall and graphite mesh](figures/interface.webp) | ![Axial temperature view from 600 to 604.5 K](figures/temperature.webp) |
+| Gray steel faces red graphite across the narrow gap. Colors identify regions. | The outer graphite reaches 604.5 K while the inner steel wall stays at 600 K. Colors indicate temperature. |
 
 ## How the model works
 

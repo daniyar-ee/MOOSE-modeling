@@ -2,6 +2,20 @@
 
 How much does the choice of feedback temperature change the recovery of thermal power? This one-hour numerical experiment couples six-group point kinetics to three lumped thermal nodes. MOOSE solves the coupled equations. Python checks energy accounting and compares the histories.
 
+## Choose a run
+
+**Start with [verify.py](verify.py)**. Run `python3 verify.py` from `LF-01/` with Python 3.9+ alone. Expect `PASS: 15 reference metrics across three cases`.
+
+**To run MOOSE**, choose one row below from `LF-01/` in Bash. Each command writes a CSV beside its input and can replace an earlier local output. Use the [temporary-directory workflow](#run-from-this-folder) to run all three and regenerate the plots.
+
+| Case | MOOSE command from LF-01/ | Output |
+|---|---|---|
+| [M3 Mean](M3_extended/M3_mean.i) | `(cd M3_extended && moose -i M3_mean.i Executioner/num_steps=36000)` | `M3_extended/M3_mean.csv` |
+| [M3 Fuel](M3_extended/M3_fuel.i) | `(cd M3_extended && moose -i M3_fuel.i Executioner/num_steps=36000)` | `M3_extended/M3_fuel.csv` |
+| [M4a](M4/M4a_feedback.i) | `(cd M4 && moose -i M4a_feedback.i Executioner/num_steps=36000)` | `M4/M4a_feedback.csv` |
+
+The step cap targets 36,000 updates plus the initial state. See [original run diagnostics](#numerical-checks-and-scope) for the extra end step and the untested cap. The [audit script](audit_LF01.py) needs all three CSVs.
+
 ![Thermal power, recovery, reactivity, storage and temperature deviations](results/LF01_hour/comparison.webp)
 
 | MOOSE input | Feedback in pcm for temperature changes in K | Peak MWth | Recovery (s) |

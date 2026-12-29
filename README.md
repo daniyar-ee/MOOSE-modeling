@@ -1,12 +1,25 @@
 # MOOSE simulations and numerical verification
 
-| Study | What you can check |
-|---|---|
-| [Case D · 3D thermomechanics](case-d/) | Inspect the interface mesh and ParaView views. Recalculate temperature drops and energy differences from selected outputs. |
-| [LF-01 · Load following](LF-01/) | Run the MOOSE inputs or independently reproduce 15 reference metrics with Python. |
-| [1D conduction](heat-transfer-01/) | Compare the calculated rod temperature with the analytical solution. |
+## Start here
+
+Clone once, then run any row below from the repository root in Bash.
+
+```bash
+git clone https://github.com/daniyar-ee/MOOSE-modeling.git
+cd MOOSE-modeling
+```
+
+| Study | Command from the repository root | Expected result |
+|---|---|---|
+| [LF-01 · Independent calculation](LF-01/verify.py) | `python3 LF-01/verify.py` | PASS for 15 metrics across three cases |
+| [Case D · Published samples](case-d/check.py) | `python3 case-d/check.py` | PASS for three energy samples and the 1 s interface summary |
+| [1D conduction · MOOSE](heat-transfer-01/) | `(cd heat-transfer-01 && moose -i ex_1.i)` | Final center temperature of 350 K |
+
+Both Python checks use only the Python 3.9+ standard library. For a fresh LF-01 simulation, [choose a MOOSE input](LF-01/#choose-a-run). Case D currently supports checking the published values only.
 
 ## [Case D · Heat transfer across a helium gap](case-d/)
+
+**Run from the repository root** · `python3 case-d/check.py` · The `.i` file in this folder generates the mesh only.
 
 <img align="right" width="200" src="case-d/figures/interface.webp" alt="Steel wall and graphite interface mesh">
 
@@ -25,8 +38,6 @@ How does the choice of temperature feedback change the time it takes thermal gen
 ### Check the results with Python 3.9 or later
 
 ```bash
-git clone https://github.com/daniyar-ee/MOOSE-modeling.git
-cd MOOSE-modeling
 python3 LF-01/verify.py
 ```
 
@@ -37,6 +48,8 @@ Expected final line: `PASS: 15 reference metrics across three cases`. The check 
 ---
 
 ## Project 01 — One-Dimensional Steady-State Heat Conduction
+
+**Run from the repository root** · `(cd heat-transfer-01 && moose -i ex_1.i)` · [Check the output](heat-transfer-01/)
 
 ### Objective
 
