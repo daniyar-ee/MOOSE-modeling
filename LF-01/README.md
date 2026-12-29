@@ -2,6 +2,8 @@
 
 How much does the choice of feedback temperature change the recovery of thermal power? This one-hour numerical experiment couples six-group point kinetics to three lumped thermal nodes. MOOSE solves the coupled equations. Python checks energy accounting and compares the histories.
 
+**Conductance study** · [M4d Full versus M5a](M5a/). Explore the temperature and energy response at nearly identical thermal power. Run `python3 M5a/verify.py` from this folder with NumPy to check all 36,001 samples per case.
+
 **Related study** · [How the tolerance band changes the settling-time ranking](tolerance/). This separate M4c/M4d comparison varies heat-pipe capacity while keeping the feedback law fixed.
 
 ## Choose a run

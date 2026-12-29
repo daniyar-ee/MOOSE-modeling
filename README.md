@@ -17,6 +17,16 @@ cd MOOSE-modeling
 
 Both Python checks use only the Python 3.9+ standard library. For a fresh LF-01 simulation, [choose a MOOSE input](LF-01/#choose-a-run). Case D currently supports checking the published values only.
 
+## [LF-01 · Similar thermal power, different heat-pipe temperatures](LF-01/M5a/)
+
+Reducing the assumed graphite–heat pipe conductance raised the peak heat-pipe temperature change from **19.60 to 57.68 K**. The largest simultaneous power difference was **0.835% of nominal thermal power**. At 600 s, the heat-pipe node accounted for 99.96% of the difference in stored energy changes.
+
+[View the six-panel figure and results](LF-01/M5a/) · [Check both histories with Python and NumPy](LF-01/M5a/#reproduce-the-comparison)
+
+```bash
+python3 LF-01/M5a/verify.py
+```
+
 ## [LF-01 · Which model recovers fastest?](LF-01/tolerance/)
 
 **Each of the three heat-pipe capacity cases had the shortest settling time over a different range of power tolerances.** At ±0.240 MW, M4c settled first. At ±0.241 MW, M4d Full settled first. At ±0.243 MW, M4d Active settled first. Only the evaluation criterion changed across these comparisons.
