@@ -4,6 +4,8 @@
 
 **LF-01** is the load-following test. **M3**, **M4** and **M5** group model variants by the question being tested. For example, M4d Full and M5a use the same heat capacities but different graphite–heat pipe conductances. **M5b is planned.** You can check any published comparison directly.
 
+**Open a figure** · [M4d Full vs. M5a](LF-01/M5a/LF01_M5a.webp) · [Settling time vs. tolerance](LF-01/tolerance/LF01_tolerance.webp) · [Feedback comparison](LF-01/results/LF01_hour/comparison.webp) · [Case D in ParaView](case-d/)
+
 ## Start here
 
 Clone once, then run any row below from the repository root in Bash.
@@ -25,7 +27,11 @@ Both Python checks use only the Python 3.9+ standard library. For a fresh LF-01 
 
 Reducing the assumed graphite–heat pipe conductance raised the peak heat-pipe temperature change from **19.60 to 57.68 K**. The largest simultaneous power difference was **0.835% of nominal thermal power**. At 600 s, the heat-pipe node accounted for 99.96% of the difference in stored energy changes.
 
-[View the six-panel figure and results](LF-01/M5a/) · [Check both histories with Python and NumPy](LF-01/M5a/#reproduce-the-comparison)
+[![M4d Full and M5a have similar power histories but peak heat-pipe temperature changes of 19.60 and 57.68 K](LF-01/M5a/LF01_M5a.webp)](LF-01/M5a/LF01_M5a.webp)
+
+Compare panels A and B. The power curves nearly overlap, while the heat-pipe temperature changes differ by almost a factor of three at their peaks. Panel E shows the corresponding peak changes in stored energy of **106.47 MJ** and **156.03 MJ**.
+
+[View the results](LF-01/M5a/) · [Check both histories with Python and NumPy](LF-01/M5a/#reproduce-the-comparison)
 
 ```bash
 python3 LF-01/M5a/verify.py
@@ -35,7 +41,11 @@ python3 LF-01/M5a/verify.py
 
 **Each of the three heat-pipe capacity cases had the shortest settling time over a different range of power tolerances.** At ±0.240 MW, M4c settled first. At ±0.241 MW, M4d Full settled first. At ±0.243 MW, M4d Active settled first. Only the evaluation criterion changed across these comparisons.
 
-[See the figure and reproduce the comparison](LF-01/tolerance/) · [Explore all 491 tolerances](LF-01/tolerance/sweep.csv)
+[![Settling time versus tolerance for M4c, M4d Full and M4d Active, with the two adjacent thresholds enlarged](LF-01/tolerance/LF01_tolerance.webp)](LF-01/tolerance/LF01_tolerance.webp)
+
+Panel B enlarges the shaded interval in panel A. The two abrupt drops occur when the tolerance band first includes each model’s post-ramp overshoot.
+
+[Reproduce the comparison](LF-01/tolerance/) · [Explore all 491 tolerances](LF-01/tolerance/sweep.csv)
 
 ## [Case D · Heat transfer across a helium gap](case-d/)
 
@@ -63,7 +73,7 @@ python3 LF-01/verify.py
 
 Expected final line: `PASS: 15 reference metrics across three cases`. The check uses only the Python standard library. It independently integrates the equations and compares summary values. For a fresh MOOSE run, see the [reproduction instructions and original run diagnostics](LF-01/#run-from-this-folder).
 
-![LF-01 thermal power, recovery, reactivity, energy and component temperature histories](LF-01/results/LF01_hour/comparison.webp)
+[![LF-01 thermal power, recovery, reactivity, energy and component temperature histories](LF-01/results/LF01_hour/comparison.webp)](LF-01/results/LF01_hour/comparison.webp)
 
 ---
 
