@@ -1,6 +1,24 @@
-# MOOSE Thermal Modeling
+# MOOSE simulations and numerical verification
 
-A collection of reproducible finite element modeling exercises using the Idaho National Laboratory's Multiphysics Object-Oriented Simulation Environment (MOOSE), with postprocessing and scientific visualization in ParaView.
+## [LF-01 · Thermal feedback and power recovery](LF-01/)
+
+How does the choice of temperature feedback change the time it takes thermal generation to recover after a load ramp? Three MOOSE cases couple six-group point kinetics to fuel, graphite and heat-pipe temperatures. Under the same prescribed heat removal, the three feedback laws give recovery times of **1,040.9 s, 579.7 s and 30.6 s**. These are sensitivity results for an illustrative model.
+
+[Compare the inputs](LF-01/) · [Inspect the metrics](LF-01/results/LF01_hour/metrics.csv) · [Read the independent solver](LF-01/verify.py)
+
+### Check the results with Python 3.9 or later
+
+```bash
+git clone https://github.com/daniyar-ee/MOOSE-modeling.git
+cd MOOSE-modeling
+python3 LF-01/verify.py
+```
+
+Expected final line: `PASS: 15 reference metrics across three cases`. The check uses only the Python standard library. It independently integrates the equations and compares summary values. For a fresh MOOSE run, see the [reproduction instructions and original run diagnostics](LF-01/#run-from-this-folder).
+
+![LF-01 thermal power, recovery, reactivity, energy and component temperature histories](LF-01/results/LF01_hour/comparison.webp)
+
+---
 
 ## Project 01 — One-Dimensional Steady-State Heat Conduction
 

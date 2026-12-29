@@ -12,15 +12,32 @@ How much does the choice of feedback temperature change the recovery of thermal 
 
 Heat removal ramps from 30 to 24 MW over 60–300 s, holds to 600 s and returns to 30 MW by 840 s. Recovery measures elapsed time from 840 s until generation stays within 30 ± 0.30 MW through 3600 s. M4a's peak stays below the upper threshold, so the selected band matters. Both feedback coefficients change between M3 Fuel and M4a.
 
+## Independent check
+
+From this folder, run `python3 verify.py` (Python 3.9+, standard library). The [solver](verify.py) eliminates precursor concentrations and solves a three-node thermal balance at each backward Euler step. The remaining power equation is quadratic. This uses the same discretization as the MOOSE runs, so agreement checks implementation consistency and cannot establish time-step convergence or physical accuracy.
+
+The check compares minimum, peak and final generation (absolute tolerance 0.00001 MW), stored energy change at 600 s (0.001 MJ) and recovery time (one 0.1 s sample) for each case. Disagreement returns a nonzero exit status. The model constants are encoded independently of the input files. Changes to a deck require a fresh MOOSE run to test that deck.
+
 ## Run from this folder
 
-Use a MOOSE executable with scalar ODE support (shown as `moose`), Python 3, NumPy and Matplotlib. Run in a working copy. The audit regenerates the tracked metrics and writes PNG and PDF plots.
+Use a MOOSE executable with scalar ODE support (shown as `moose`), Python 3, NumPy and Matplotlib 3.6+. From `LF-01/`, run the following in Bash. The subshell creates a new temporary directory, keeps the reference CSV intact and stops on the first failed command.
 
 ```bash
+(
+set -e
+run_dir=$(mktemp -d)
+echo "Working directory: $run_dir"
+mkdir "$run_dir/M3_extended" "$run_dir/M4"
+cp M3_extended/*.i "$run_dir/M3_extended/"
+cp M4/*.i "$run_dir/M4/"
+cp audit_LF01.py verify.py "$run_dir/"
+cd "$run_dir"
 (cd M3_extended && moose -i M3_mean.i Executioner/num_steps=36000)
 (cd M3_extended && moose -i M3_fuel.i Executioner/num_steps=36000)
 (cd M4 && moose -i M4a_feedback.i Executioner/num_steps=36000)
 python3 audit_LF01.py
+python3 verify.py
+)
 ```
 
 ## Numerical checks and scope
