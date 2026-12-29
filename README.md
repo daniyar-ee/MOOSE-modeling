@@ -1,5 +1,21 @@
 # MOOSE simulations and numerical verification
 
+| Study | What you can check |
+|---|---|
+| [Case D · 3D thermomechanics](case-d/) | Inspect the interface mesh and ParaView views. Recalculate temperature drops and energy differences from selected outputs. |
+| [LF-01 · Load following](LF-01/) | Run the MOOSE inputs or independently reproduce 15 reference metrics with Python. |
+| [1D conduction](heat-transfer-01/) | Compare the calculated rod temperature with the analytical solution. |
+
+## [Case D · Heat transfer across a helium gap](case-d/)
+
+<img align="right" width="200" src="case-d/figures/interface.webp" alt="Steel wall and graphite interface mesh">
+
+As the graphite heats up, how does thermal expansion affect the gap around a steel heat-pipe wall? In this local 3D MOOSE model, the estimated clearance increased by **0.529 µm** in the first second. The facing surfaces differed by **10.344 K** on average.
+
+[View the ParaView results](case-d/) · [Inspect the mesh input](case-d/case_C_3d_mesh.i) · [Check the calculations](case-d/#check-the-numbers)
+
+<br clear="right">
+
 ## [LF-01 · Thermal feedback and power recovery](LF-01/)
 
 How does the choice of temperature feedback change the time it takes thermal generation to recover after a load ramp? Three MOOSE cases couple six-group point kinetics to fuel, graphite and heat-pipe temperatures. Under the same prescribed heat removal, the three feedback laws give recovery times of **1,040.9 s, 579.7 s and 30.6 s**. These are sensitivity results for an illustrative model.
