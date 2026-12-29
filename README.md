@@ -17,6 +17,12 @@ cd MOOSE-modeling
 
 Both Python checks use only the Python 3.9+ standard library. For a fresh LF-01 simulation, [choose a MOOSE input](LF-01/#choose-a-run). Case D currently supports checking the published values only.
 
+## [LF-01 · Which model recovers fastest?](LF-01/tolerance/)
+
+**Each of the three heat-pipe capacity cases had the shortest settling time over a different range of power tolerances.** At ±0.240 MW, M4c settled first. At ±0.241 MW, M4d Full settled first. At ±0.243 MW, M4d Active settled first. Only the evaluation criterion changed across these comparisons.
+
+[See the figure and reproduce the comparison](LF-01/tolerance/) · [Explore all 491 tolerances](LF-01/tolerance/sweep.csv)
+
 ## [Case D · Heat transfer across a helium gap](case-d/)
 
 **Run from the repository root** · `python3 case-d/check.py` · The `.i` file in this folder generates the mesh only.
