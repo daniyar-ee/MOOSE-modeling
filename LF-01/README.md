@@ -6,7 +6,7 @@ How much does the choice of feedback temperature change the recovery of thermal 
 
 **Related study** · [How the tolerance band changes the settling-time ranking](tolerance/). This separate M4c/M4d comparison varies heat-pipe capacity while keeping the feedback law fixed.
 
-[Jump to the three published MOOSE inputs](#choose-a-run) · [Check the M5a histories](M5a/#reproduce-the-comparison)
+[Jump to the three feedback inputs](#choose-a-run) · [Check the M5a histories](M5a/#reproduce-the-comparison)
 
 ## Model guide
 
@@ -32,11 +32,11 @@ Read each row against its baseline. M4d Full and M4d Active are parallel alterna
 | **M4d Full** | M4c | The heat-pipe capacity estimate includes the full 4 m length. | [Tolerance study](tolerance/) and [M5a baseline](M5a/) |
 | **M4d Active** | M4c | The estimate includes only the 1.6 m active section. | [Tolerance study](tolerance/) |
 | **M5a** | M4d Full | A helium-gap estimate from [Case D](../case-d/) represents the graphite–heat pipe link. | [Histories and verification](M5a/) |
-| **M5b** | M5a (proposed) | Investigate fuel–graphite conductance, including uncertainty in the compact clearance. | **Planned.** [Geometry and sources](#m5b-geometry-and-sources) |
+| **M5b Low / High** | M5a | Halve or double fuel–graphite conductance. | [Run both cases](M5b/) · [Geometry](#m5b-geometry-and-sources) |
 
 ### Parameter table
 
-Heat capacity measures energy stored per kelvin (MJ/K). Conductance measures heat flow per kelvin of temperature difference (MW/K). The three nodes represent fuel, the graphite monolith and the heat pipes (HP). All cases from M4a through M5a use the M4a feedback coefficients.
+Heat capacity measures energy stored per kelvin (MJ/K). Conductance measures heat flow per kelvin of temperature difference (MW/K). The three nodes represent fuel, the graphite monolith and the heat pipes (HP). All cases from M4a through M5b use the M4a feedback coefficients.
 
 | Case | Fuel capacity | Graphite capacity | HP capacity | Fuel–graphite conductance | Graphite–HP conductance |
 |---|---:|---:|---:|---:|---:|
@@ -47,6 +47,7 @@ Heat capacity measures energy stored per kelvin (MJ/K). Conductance measures hea
 | M4d Full | 4.45 | 9.600977 | 1.335124 | 1 | 0.5 |
 | M4d Active | 4.45 | 9.600977 | 0.534049 | 1 | 0.5 |
 | M5a | 4.45 | 9.600977 | 1.335124 | 1 | 0.11938 |
+| M5b Low / High | 4.45 | 9.600977 | 1.335124 | 0.5 / 2 | 0.11938 |
 
 **Reading the results.** Compare M4c with the two M4d cases to isolate heat-pipe capacity. Compare M4d Full with M5a to isolate conductance. These parameter choices support sensitivity studies. The gap estimate covers one part of the thermal path, and the model tracks thermal generation under prescribed heat removal. Electrical output is outside this study.
 
@@ -54,7 +55,7 @@ Heat capacity measures energy stored per kelvin (MJ/K). Conductance measures hea
 
 ### M5b geometry and sources
 
-**M5b is planned.** There is no M5b input or result to reproduce yet. The proposed comparison asks how changing the effective fuel–graphite conductance affects fuel temperature and power recovery under the same LF-01 load history as [M5a](M5a/).
+[M5b](M5b/) explores conductance sensitivity relative to M5a. The values are illustrative.
 
 The [INL reference report, INL/RPT-24-77914 (April 2024)](https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_107118.pdf) distinguishes three radii in the generic heat pipe microreactor (gHPMR).
 
@@ -68,9 +69,11 @@ For concentric parts, the nominal **radial clearance is 0.50 mm** (9.50 − 9.00
 
 **How to read the model.** The [INL 2D mesh](https://virtualtestbed.inl.gov/microreactors/gHPMR/gHPMR_mesh.html) uses a single fuel ring radius. Section 3 of the report describes how neutronics homogenizes the fuel and gap, while the thermal model omits the explicit fuel gap. Section 5 identifies explicit treatment of this interface as future work for that model.
 
-**Related work.** A [MELCOR study of the separate rHPMR design (p. 3)](https://www.osti.gov/servlets/purl/2583826#page=3) also lists a 0.05 cm fuel compact gap. Agreement on a nominal dimension does not establish an effective conductance for LF-01. M5b will need a documented basis for the conductance range before comparison with M5a. This study makes no claim of priority.
+**Related work.** A [MELCOR study of the separate rHPMR design (p. 3)](https://www.osti.gov/servlets/purl/2583826#page=3) also lists a 0.05 cm fuel compact gap. Agreement on a nominal dimension does not establish an effective conductance for LF-01. Physical calibration remains open. This study makes no claim of priority.
 
 ## Choose a run
+
+For M5b, run `bash M5b/run.sh` from `LF-01/` with NumPy and MOOSE. [See both inputs](M5b/).
 
 **Start with [verify.py](verify.py)**. Run `python3 verify.py` from `LF-01/` with Python 3.9+ alone. Expect `PASS: 15 reference metrics across three cases`.
 

@@ -2,7 +2,7 @@
 
 **[Model guide for reviewers · M3 through M5b](LF-01/#model-guide)**
 
-**LF-01** is the load-following test. **M3**, **M4** and **M5** group model variants by the question being tested. For example, M4d Full and M5a use the same heat capacities but different graphite–heat pipe conductances. **M5b is planned.** You can check any published comparison directly.
+**LF-01** is the load-following test. **M3**, **M4** and **M5** group model variants by the question being tested. For example, M4d Full and M5a use the same heat capacities but different graphite–heat pipe conductances. [M5b Low and High](LF-01/M5b/) vary the fuel–graphite conductance.
 
 **Open a figure** · [M4d Full vs. M5a](LF-01/M5a/LF01_M5a.webp) · [Settling time vs. tolerance](LF-01/tolerance/LF01_tolerance.webp) · [Feedback comparison](LF-01/results/LF01_hour/comparison.webp) · [Case D in ParaView](case-d/)
 
@@ -22,6 +22,12 @@ cd MOOSE-modeling
 | [1D conduction · MOOSE](heat-transfer-01/) | `(cd heat-transfer-01 && moose -i ex_1.i)` | Final center temperature of 350 K |
 
 Both Python checks use only the Python 3.9+ standard library. For a fresh LF-01 simulation, [choose a MOOSE input](LF-01/#choose-a-run). Case D currently supports checking the published values only.
+
+## [LF-01 · M5b fuel–graphite sensitivity](LF-01/M5b/)
+
+Peak graphite temperature rise ranged from **4.45 to 13.61 K**. Both MOOSE runs passed the Python comparison at 36,001 samples each. [Inputs, metrics and verification](LF-01/M5b/)
+
+[![M5b Low, M5a and M5b High compared across four thermal outputs](LF-01/M5b/M5b.webp)](LF-01/M5b/M5b.webp)
 
 ## [LF-01 · Similar thermal power, different heat-pipe temperatures](LF-01/M5a/)
 
